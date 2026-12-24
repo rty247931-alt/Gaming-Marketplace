@@ -3,7 +3,7 @@ import {prisma} from "@/lib/prisma";
 import {currentUser} from "@/lib/auth";
 export async function GET(){
  const u=await currentUser(); if(!u)return NextResponse.json({error:"سجل الدخول أولاً"},{status:401});
- const links=await prisma.conversationParticipant.findMany({where:{userId:u.id},include:{conversation:{include:{participants:{include:{user:{select:{id:true,name:true,username:true,title:true,avatarUrl:true,role:true}}}},messages:{orderBy:{createdAt:"desc"},take:1}}}},orderBy:{conversation:{updatedAt:"desc"}}});
+ const isStaff=u.role==="ADMIN"||u.role==="STAFF";const links=await prisma.conversationParticipant.findMany({where:isStaff?{user:{role:"ADMIN"}}:{userId:u.id},include:{conversation:{include:{participants:{include:{user:{select:{id:true,name:true,username:true,title:true,avatarUrl:true,role:true}}}},messages:{orderBy:{createdAt:"desc"},take:1}}}},orderBy:{conversation:{updatedAt:"desc"}}});
  return NextResponse.json({conversations:links.map(x=>x.conversation)});
 }
 export async function POST(req:Request){
