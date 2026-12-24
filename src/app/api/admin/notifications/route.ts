@@ -1,0 +1,4 @@
+import {NextResponse} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {requireAdmin} from "@/lib/auth";
+export async function POST(req:Request){const a=await requireAdmin();if(!a)return NextResponse.json({error:"غير مصرح"},{status:403});try{const b=await req.json();const title=String(b.title||"").trim(),body=String(b.body||"").trim();if(title.length<2||body.length<2)return NextResponse.json({error:"اكتب عنوان الرسالة ومحتواها"},{status:400});const users=await prisma.user.findMany({where:{role:"CUSTOMER",isActive:true},select:{id:true}});if(users.length)await prisma.notification.createMany({data:users.map(x=>({userId:x.id,type:"ANNOUNCEMENT",title:title.slice(0,120),body:body.slice(0,2000)}))});return NextResponse.json({ok:true,sent:users.length});}catch{return NextResponse.json({error:"تعذر إرسال الإشعار"},{status:400});}}

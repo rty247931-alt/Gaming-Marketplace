@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";import {prisma} from "@/lib/prisma";export async function GET(){const contests=await prisma.contest.findMany({where:{isActive:true,OR:[{endsAt:null},{endsAt:{gt:new Date()}}]},include:{_count:{select:{entries:true}}},orderBy:{createdAt:"desc"}});return NextResponse.json({contests});}

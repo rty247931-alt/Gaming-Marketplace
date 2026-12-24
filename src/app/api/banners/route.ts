@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{prisma}from"@/lib/prisma";export async function GET(){const now=new Date();const banners=await prisma.promoBanner.findMany({where:{isActive:true,AND:[{OR:[{startsAt:null},{startsAt:{lte:now}}]},{OR:[{endsAt:null},{endsAt:{gt:now}}]}]},orderBy:{sortOrder:"asc"}});return NextResponse.json({banners});}

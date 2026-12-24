@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";import {prisma} from "@/lib/prisma";export async function GET(){const staff=await prisma.user.findMany({where:{role:{in:["ADMIN","STAFF"]},isActive:true},select:{id:true,name:true,username:true,title:true,avatarUrl:true,role:true},orderBy:{createdAt:"asc"}});return NextResponse.json({staff});}
