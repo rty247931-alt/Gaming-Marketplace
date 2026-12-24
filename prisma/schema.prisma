@@ -145,6 +145,7 @@ model Order {
   currency    String      @default("EGP")
   paymentMethodId String?
   paymentReference String?
+  paymentProofUrl String?
   paymentStatus String @default("UNPAID")
   paymentMethod PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
   createdAt   DateTime    @default(now())
