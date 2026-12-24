@@ -8,14 +8,17 @@
     "start": "next start",
     "lint": "next lint",
     "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev"
+    "db:migrate": "prisma migrate dev",
+    "cap:sync": "cap sync android",
+    "cap:open:android": "cap open android"
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",
     "next": "^15.3.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@vercel/blob": "^2.0.0"
+    "@vercel/blob": "^2.0.0",
+    "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.7",
@@ -24,6 +27,10 @@
     "@types/react-dom": "^19.1.6",
     "prisma": "^6.8.2",
     "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "@capacitor/cli": "^7.4.3"
+  },
+  "optionalDependencies": {
+    "@capacitor/android": "^7.4.3"
   }
 }
