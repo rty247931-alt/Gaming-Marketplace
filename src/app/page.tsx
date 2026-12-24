@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Product = {
   id: string;
@@ -29,6 +29,9 @@ export default function HomePage() {
   const [cart, setCart] = useState<string[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [selected, setSelected] = useState<Product | null>(null);
+  const [team, setTeam] = useState<{id:string;name:string;title:string;avatarUrl?:string;role:string}[]>([]);
+  const [contests, setContests] = useState<any[]>([]);
+  useEffect(() => { fetch("/api/staff").then(r=>r.json()).then(d=>setTeam(d.staff||[])).catch(()=>{}); fetch("/api/contests").then(r=>r.json()).then(d=>setContests(d.contests||[])).catch(()=>{}); }, []);
 
   const shown = useMemo(
     () => products.filter((p) => (filter === "الكل" || p.game === filter) && (p.game + p.title + p.amount).includes(search.trim())),
@@ -148,7 +151,7 @@ export default function HomePage() {
         <p className="preview-disclaimer">المنتجات والأسعار المعروضة هنا للمعاينة. سيتم اعتماد التفاصيل قبل فتح الطلبات الفعلية.</p>
       </section>
 
-      <section className="promo-section">
+      <section className="products-section" id="contests">\n        <div className="section-title"><div><span className="section-kicker">فرصتك تكسب</span><h2>قسم <em>المسابقات</em></h2><p>مسابقات وجوائز بشروط واضحة يحددها فريق المتجر.</p></div><a className="button-secondary" href="/contests">عرض كل المسابقات ←</a></div>\n        <div className="products-grid">{contests.slice(0,3).map((item:any)=><article className="product-card" key={item.id}><div className="product-art football"><span className="art-label">مسابقة نشطة</span><div className="art-emblem"><span>الجائزة</span></div></div><div className="product-details"><div className="product-game">قسم المسابقات</div><h3>{item.title}</h3><p>{item.description}</p><div className="product-buy"><strong>{item.prizeDescription}</strong><a href="/contests">التفاصيل ←</a></div></div></article>)}</div>\n      </section>\n\n      <section className="products-section" id="team">\n        <div className="section-title"><div><span className="section-kicker">فريق NovaStore</span><h2>تحدث مع <em>فريقنا</em></h2><p>اختار الشخص المناسب وافتح محادثة خاصة. تقدر تكلم أكتر من شخص في محادثات منفصلة.</p></div><a className="button-secondary" href="/messages">كل المحادثات ←</a></div>\n        <div className="products-grid">{team.map(person=><article className="product-card" key={person.id}><div className="product-details" style={{padding:"24px"}}><div className="product-game">{person.role==="ADMIN"?"إدارة المتجر":"فريق العمل"}</div><h3>{person.name}</h3><p>{person.title||"فريق خدمة العملاء"}</p><a className="button-primary" href="/messages">تحدث مع {person.title||"الفريق"} ←</a></div></article>)}</div>\n      </section>\n\n      <section className="promo-section">
         <div className="promo-copy"><span className="section-kicker">تجربة نوفا ستور</span><h2>اللعبة اللي بتحبها،<br /><em>وباقتك في خطوات.</em></h2><p>بنجهز تجربة تسوق منظمة تساعدك توصل للباقة اللي بتدور عليها من غير لف كتير.</p><a href="#products" className="button-primary">شوف الباقات <span>←</span></a></div>
         <div className="promo-visual"><div className="promo-disc"><span>NOVA</span><b>GAME<br />ON</b><small>YOUR NEXT MOVE</small></div><div className="promo-line line-a" /><div className="promo-line line-b" /><div className="promo-chip">NV / 026</div></div>
       </section>
@@ -166,7 +169,7 @@ export default function HomePage() {
         <div className="footer-top">
           <a className="wordmark" href="#"><span className="wordmark-main">NOVA<span>STORE</span></span><small>متجر الألعاب والمنتجات الرقمية</small></a>
           <p>كل اللي يخص عالم الألعاب في مكان واحد.</p>
-          <div className="footer-nav"><a href="#products">الألعاب والشحن</a><a href="#advantages">مميزاتنا</a><a href="#steps">طريقة الطلب</a></div>
+          <div className="footer-nav"><a href="#products">الألعاب والشحن</a><a href="/contests">المسابقات</a><a href="/messages">المحادثات</a><a href="/admin">الإدارة</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 نوفا ستور — جميع الحقوق محفوظة</span><span>مصمم للاعبين <b>✦</b></span></div>
       </footer>
