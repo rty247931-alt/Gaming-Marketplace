@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       );
     }
 
-    let body: unknown;
+    let body: any;
     try {
       body = JSON.parse(bodyText);
     } catch {
