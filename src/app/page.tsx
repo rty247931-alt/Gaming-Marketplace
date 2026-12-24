@@ -70,9 +70,10 @@ export default function HomePage() {
 
       <section className="hero">
         <div className="hero-copy">
-          <span className="section-kicker"><i /> عالمك يبدأ من هنا</span>
-          <h1>كل ألعابك<br />وشحنك الرقمي<br /><em>في مكان واحد.</em></h1>
-          <p>اختار لعبتك، اكتشف الباقات، وخلي تجربتك أسهل مع متجر معمول علشان اللاعبين.</p>
+          <span className="section-kicker"><i /> أهلاً بك في عالم نوفا</span>
+          <div className="hero-brand-lockup"><span className="brand-crown">♛</span><div className="brand-name">NOVA<span>STORE</span></div><small>GAMING &amp; DIGITAL STORE</small></div>
+          <h1>كل اللي بتحبه في عالم الألعاب<br /><em>في مكان واحد!</em></h1>
+          <p>شحن ألعابك، حسابات الألعاب، وإكسسوارات الجيمينج — كل احتياجاتك في مكان واحد.</p>
           <div className="hero-actions">
             <a className="button-primary" href="#products">تصفح المنتجات <span>←</span></a>
             <a className="button-secondary" href="#steps">اعرف طريقة الطلب</a>
@@ -105,7 +106,7 @@ export default function HomePage() {
       </section>
 
       <section className="quick-benefits" id="advantages">
-        <div><span className="benefit-symbol">01</span><p><b>اختيارات متنوعة</b><small>أقسام لأشهر الألعاب</small></p></div>
+        <div><span className="benefit-symbol">01</span><p><b>اختيارات متنوعة</b><small>أشهر ألعابك في مكان واحد</small></p></div>
         <div><span className="benefit-symbol">02</span><p><b>معلومات واضحة</b><small>تفاصيل كل باقة قبل الطلب</small></p></div>
         <div><span className="benefit-symbol">03</span><p><b>تصميم سهل</b><small>تصفح مريح من الموبايل</small></p></div>
         <div><span className="benefit-symbol">04</span><p><b>متجر واحد</b><small>كل اختياراتك في مكان واحد</small></p></div>
@@ -114,7 +115,7 @@ export default function HomePage() {
       <section className="products-section" id="products">
         <div className="section-title">
           <div><span className="section-kicker">تسوق حسب لعبتك</span><h2>اختار <em>باقتك</em></h2><p>استعرض الأقسام والباقات المتاحة في المعاينة.</p></div>
-          <span className="product-total">06 <small>باقات تجريبية</small></span>
+          <span className="product-total">06 <small>منتجات المعاينة</small></span>
         </div>
         <div className="product-controls">
           <div className="filter-list">
@@ -144,7 +145,7 @@ export default function HomePage() {
           ))}
         </div>
         {shown.length === 0 && <div className="no-results">مش لاقيين نتيجة مطابقة. جرّب اسم لعبة تاني.</div>}
-        <p className="preview-disclaimer">هذه باقات للمعاينة فقط. الأسعار ووسائل الدفع وتأكيد الطلب ستُضاف بعد اعتماد بيانات المتجر.</p>
+        <p className="preview-disclaimer">المنتجات والأسعار المعروضة هنا للمعاينة. سيتم اعتماد التفاصيل قبل فتح الطلبات الفعلية.</p>
       </section>
 
       <section className="promo-section">
