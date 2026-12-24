@@ -1,0 +1,7 @@
+import {NextResponse} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {requireAdmin} from "@/lib/auth";
+const allowed=["ACCOUNT","TOP_UP","ACCESSORIES"];
+const slugify=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9\u0600-\u06ff]+/g,"-").replace(/^-|-$/g,"")||"game";
+export async function GET(){const a=await requireAdmin();if(!a)return NextResponse.json({error:"غير مصرح"},{status:403});return NextResponse.json({games:await prisma.game.findMany({orderBy:{name:"asc"}})});}
+export async function POST(req:Request){const a=await requireAdmin();if(!a)return NextResponse.json({error:"غير مصرح"},{status:403});try{const b=await req.json();const name=String(b.name||"").trim();if(name.length<2)return NextResponse.json({error:"اسم اللعبة مطلوب"},{status:400});const sections:string[]=Array.isArray(b.sections)?Array.from(new Set<string>(b.sections.map((value:unknown)=>String(value)).filter((value:string)=>allowed.includes(value)))):[];if(!sections.length)return NextResponse.json({error:"اختر قسماً واحداً على الأقل"},{status:400});const game=await prisma.game.create({data:{name,slug:slugify(name)+"-"+Date.now().toString(36),description:String(b.description||""),imageUrl:String(b.imageUrl||"")||null,sections,isActive:true}});return NextResponse.json({game},{status:201});}catch{return NextResponse.json({error:"تعذر إضافة اللعبة. قد يكون الاسم مستخدماً بالفعل."},{status:400});}}

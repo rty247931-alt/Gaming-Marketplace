@@ -55,7 +55,10 @@ model Game {
   name        String             @unique
   slug        String             @unique
   description String?
+  imageUrl    String?
+  sections    String[]           @default([])
   isActive    Boolean            @default(true)
+  products    Product[]
   packages    TopUpPackage[]
   listings    GameAccountListing[]
   topUps      GameTopUp[]
@@ -106,6 +109,9 @@ model Product {
   price       Decimal     @db.Decimal(10, 2)
   stock       Int         @default(0)
   categoryId  String?
+  sectionType String      @default("TOP_UP")
+  gameId      String?
+  game        Game?       @relation(fields: [gameId], references: [id], onDelete: SetNull)
   category    Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   imageUrl    String?
   videoUrl    String?
@@ -301,6 +307,9 @@ model StoreSettings {
   heroImageUrl  String?
   iconUrl       String?
   heroLogoUrl   String?
+  accountsSectionImageUrl String?
+  topUpsSectionImageUrl String?
+  accessoriesSectionImageUrl String?
   updatedAt     DateTime @updatedAt
 }
 
