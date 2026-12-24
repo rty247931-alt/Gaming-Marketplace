@@ -47,6 +47,7 @@ model User {
   staffPermissions StaffPermission?
   contestEntries ContestEntry[]
   conversationLinks ConversationParticipant[]
+  notifications Notification[]
 }
 
 model Game {
@@ -86,6 +87,17 @@ model GameAccountListing {
   @@index([gameId, status])
 }
 
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  isActive  Boolean   @default(true)
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
 model Product {
   id          String      @id @default(cuid())
   name        String
@@ -93,6 +105,8 @@ model Product {
   description String?
   price       Decimal     @db.Decimal(10, 2)
   stock       Int         @default(0)
+  categoryId  String?
+  category    Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   imageUrl    String?
   videoUrl    String?
   discountPercent Int @default(0)
@@ -268,5 +282,19 @@ model StoreSettings {
   logoUrl       String?
   heroImageUrl  String?
   iconUrl       String?
+  heroLogoUrl   String?
   updatedAt     DateTime @updatedAt
+}
+
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   @default("GENERAL")
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
 }
