@@ -10,7 +10,7 @@ const defaults:Product[]=[
 {id:"accessories",game:"إكسسوارات الألعاب",title:"ملحقات وأدوات اللعب",amount:"منتجات متنوعة",note:"تابع المنتجات الجديدة قريباً",art:"gear",label:"إكسسوارات"},
 ];
 const filters=["الكل","ببجي موبايل","فري فاير","إي فوتبول","كول أوف ديوتي","إكسسوارات الألعاب"];
-const normalizeSearch=(value:string)=>value.toLocaleLowerCase("ar").normalize("NFKC").replace(/[\\u064B-\\u065F\\u0670ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
+const normalizeSearch=(value:string)=>value.toLocaleLowerCase("ar").normalize("NFKC").replace(/[\u064B-\u065F\u0670ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 export default function HomePage(){
  const[filter,setFilter]=useState("الكل"),[search,setSearch]=useState(""),[cart,setCart]=useState<Product[]>([]),[cartOpen,setCartOpen]=useState(false),[selected,setSelected]=useState<Product|null>(null);const[section,setSection]=useState(""),[selectedGame,setSelectedGame]=useState(""),[games,setGames]=useState<any[]>([]);
  const[team,setTeam]=useState<any[]>([]),[catalog,setCatalog]=useState<Product[]>(defaults),[banners,setBanners]=useState<any[]>([]),[contests,setContests]=useState<any[]>([]),[dynamicCategories,setDynamicCategories]=useState<string[]>(filters.slice(1)),[branding,setBranding]=useState<any>({storeName:"NovaStore",logoUrl:null,heroImageUrl:null,heroLogoUrl:null,iconUrl:null,accountsSectionImageUrl:null,topUpsSectionImageUrl:null,accessoriesSectionImageUrl:null});
