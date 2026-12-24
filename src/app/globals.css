@@ -62,3 +62,40 @@
 /* Premium product-card descriptions */
 .nova-product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.8em;margin:7px 0 3px!important;color:#bcb0c9!important;font-size:11px!important;line-height:1.75!important;text-align:right}.nova-card-body h3{line-height:1.55;min-height:1.55em}.nova-card-body{display:flex;flex-direction:column}.nova-card-pricing{margin-top:auto!important}
 @media(max-width:600px){.nova-product-description{-webkit-line-clamp:2;min-height:3.5em;font-size:11px!important}}
+
+
+/* NOVA app-install journey */
+.nova-install-prompt{position:fixed;z-index:80;left:18px;bottom:18px;width:min(370px,calc(100vw - 36px));display:flex;align-items:center;gap:13px;padding:16px 18px 16px 14px;border:1px solid #a64bd2;border-radius:16px;background:linear-gradient(135deg,#21102f,#0d0a17 78%);box-shadow:0 18px 55px #000b,0 0 28px #a72de533;direction:rtl;animation:novaPromptIn .35s ease-out}
+.nova-install-dismiss{position:absolute;left:8px;top:7px;width:25px;height:25px;border:0;border-radius:50%;background:#ffffff12;color:#d7c5e4;font-size:18px;line-height:1}
+.nova-install-mark,.nova-install-brand{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#c13bed,#5e21a7);border:1px solid #e7a5ff;color:white;font-size:28px;font-weight:950;box-shadow:0 0 22px #a632db55}
+.nova-install-copy{display:flex;flex-direction:column;gap:4px;padding-left:14px}
+.nova-install-copy strong{font-size:14px;color:#fff}
+.nova-install-copy>span{font-size:10px;line-height:1.7;color:#c9bad4}
+.nova-install-copy>a{margin-top:5px;color:#e5a4ff;font-size:12px;font-weight:900}
+.nova-install-copy>a span{margin-right:6px}
+.nova-install-page{min-height:100svh;padding:28px 18px 55px;background:radial-gradient(ellipse at 50% 0%,#64218a55,transparent 48%),#080610;color:#f8f4ff;font-family:Cairo,Tahoma,Arial,sans-serif}
+.nova-install-back{display:inline-flex;max-width:1000px;margin:0 auto 22px;color:#cdb5dc;font-size:12px}
+.nova-install-panel{width:min(650px,100%);margin:20px auto;padding:clamp(24px,5vw,48px);border:1px solid #56316e;border-radius:22px;background:linear-gradient(145deg,#191025,#0d0a15);box-shadow:0 25px 80px #0008;text-align:center}
+.nova-install-brand{width:76px;height:76px;margin:0 auto 20px;border-radius:22px;font-size:43px}
+.nova-install-eyebrow{display:block;color:#d98bff;font-size:10px;font-weight:900;letter-spacing:2px}
+.nova-install-panel h1{font-size:clamp(25px,5vw,39px);line-height:1.4;margin:14px 0 8px}
+.nova-install-panel>p{max-width:490px;margin:0 auto;color:#b9adca;font-size:13px;line-height:2}
+.nova-install-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.nova-install-choice{display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 12px;border:1px solid #54336b;border-radius:15px;background:linear-gradient(145deg,#21142e,#110d19);transition:.2s}
+.nova-install-choice:hover{transform:translateY(-3px);border-color:#d15cff;box-shadow:0 12px 35px #a62bd333}
+.nova-platform-icon{display:grid;place-items:center;width:55px;height:55px;border-radius:17px;background:#203b2e;color:#76e6a7;font-size:35px}
+.nova-platform-icon.apple{background:#25212e;color:#fff}
+.nova-install-choice strong{font-size:17px}
+.nova-install-choice small{min-height:34px;color:#b9a9c7;font-size:10px}
+.nova-install-choice b{margin-top:4px;color:#e5a1ff;font-size:12px}
+.nova-install-footnote{display:block;margin-top:26px;color:#8f829b;font-size:10px;line-height:1.9}
+.nova-install-download{display:flex;align-items:center;justify-content:center;width:100%;margin-top:24px;padding:15px 18px;border:0;border-radius:11px;background:linear-gradient(110deg,#bd35f4,#7627d5);color:white;font-size:13px;font-weight:900}
+.nova-install-download.disabled{background:#292131;border:1px solid #4c3c57;color:#aa9caf;cursor:not-allowed}
+.nova-install-download-state{display:flex;flex-direction:column;gap:7px;margin-top:25px;padding:18px;border:1px solid #50315f;border-radius:12px;background:#100b18;text-align:right}
+.nova-install-download-state strong{font-size:14px;color:#e6a8ff}
+.nova-install-download-state span{font-size:11px;color:#b4a5c0;line-height:1.8}
+.nova-iphone-steps{display:grid;gap:12px;margin:25px 0 0;padding:0;list-style:none;text-align:right}
+.nova-iphone-steps li{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #3f2b50;border-radius:11px;background:#100b18;color:#d8cadd;font-size:12px;line-height:1.8}
+.nova-iphone-steps li>b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#682b8e;color:white}
+@keyframes novaPromptIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.nova-install-prompt{left:10px;bottom:10px;width:calc(100vw - 20px)}.nova-install-choices{grid-template-columns:1fr}.nova-install-panel{padding:24px 17px}.nova-install-choice{padding:18px 10px}}
