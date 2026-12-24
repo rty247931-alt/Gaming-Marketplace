@@ -18,7 +18,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "@vercel/blob": "^2.0.0",
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.7",
@@ -29,8 +30,5 @@
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
     "@capacitor/cli": "^7.4.3"
-  },
-  "optionalDependencies": {
-    "@capacitor/android": "^7.4.3"
   }
 }
