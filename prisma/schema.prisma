@@ -48,7 +48,6 @@ model User {
   contestEntries ContestEntry[]
   conversationLinks ConversationParticipant[]
   notifications Notification[]
-  sentMessages Message[]
 }
 
 model Game {
@@ -269,7 +268,6 @@ model Message {
   id             String @id @default(cuid())
   conversationId String
   senderId       String
-  sender         User @relation(fields: [senderId], references: [id], onDelete: Cascade)
   body           String
   attachmentUrl  String?
   createdAt      DateTime @default(now())
