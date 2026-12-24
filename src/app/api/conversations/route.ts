@@ -19,6 +19,6 @@ export async function POST(req:Request){
    if(isPair)return NextResponse.json({conversation:existing,existing:true});
   }
   const conversation=await prisma.conversation.create({data:{subject:String(b.subject||"استفسار من المتجر").slice(0,120),participants:{create:[{userId:u.id},{userId:staff.id}]},messages:{create:{senderId:u.id,body:String(b.message||"مرحباً، أحتاج مساعدة").slice(0,4000)}}},include:{participants:true,messages:true}});
-  return NextResponse.json({conversation},{status:201});
+  await prisma.notification.create({data:{userId:staff.id,type:"MESSAGE",title:"محادثة جديدة من عميل",body:"بدأ أحد العملاء محادثة جديدة معك. افتح صندوق الرسائل للرد."}});return NextResponse.json({conversation},{status:201});
  }catch(e){return NextResponse.json({error:"تعذر بدء المحادثة. تأكد من تسجيل الدخول ثم جرّب مرة أخرى."},{status:400});}
 }
