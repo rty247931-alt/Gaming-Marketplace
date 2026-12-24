@@ -1,0 +1,6 @@
+import {NextResponse} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {requireAdmin} from "@/lib/auth";
+const allowed=["ACCOUNT","TOP_UP","ACCESSORIES"];
+export async function PATCH(req:Request,{params}:{params:Promise<{id:string}>}){const a=await requireAdmin();if(!a)return NextResponse.json({error:"غير مصرح"},{status:403});try{const {id}=await params;const b=await req.json();const data:any={};if(b.name!==undefined)data.name=String(b.name).trim();if(b.description!==undefined)data.description=String(b.description);if(b.imageUrl!==undefined)data.imageUrl=String(b.imageUrl)||null;if(Array.isArray(b.sections))data.sections=[...new Set(b.sections.map(String).filter((x:string)=>allowed.includes(x)))];const game=await prisma.game.update({where:{id},data});return NextResponse.json({game});}catch{return NextResponse.json({error:"تعذر تحديث اللعبة"},{status:400});}}
+export async function DELETE(_req:Request,{params}:{params:Promise<{id:string}>}){const a=await requireAdmin();if(!a)return NextResponse.json({error:"غير مصرح"},{status:403});try{const {id}=await params;await prisma.game.update({where:{id},data:{isActive:false}});return NextResponse.json({ok:true});}catch{return NextResponse.json({error:"تعذر إخفاء اللعبة"},{status:400});}}
