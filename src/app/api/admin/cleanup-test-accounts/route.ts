@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
     if (!safeEqual(code, expectedCode)) return NextResponse.json({ error: "رمز التهيئة غير صحيح" }, { status: 404 });
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 8) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8) {
       return NextResponse.json({ error: "تأكد من البريد وكلمة المرور" }, { status: 400 });
     }
 
