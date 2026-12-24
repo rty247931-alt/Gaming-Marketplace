@@ -8,7 +8,8 @@ on:
       - "capacitor.config.ts"
       - "package.json"
       - "package-lock.json"
-      - "www/**"
+      - "src/**"
+      - "public/**"
       - ".github/workflows/build-android-apk.yml"
   push:
     branches: [main]
@@ -16,7 +17,8 @@ on:
       - "capacitor.config.ts"
       - "package.json"
       - "package-lock.json"
-      - "www/**"
+      - "src/**"
+      - "public/**"
       - ".github/workflows/build-android-apk.yml"
 
 permissions:
@@ -43,31 +45,79 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate Android project
+      - name: Create Android project
         run: npx cap add android
 
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build installable debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug
+      - name: Load the current store icon from NOVA settings
+        run: |
+          mkdir -p assets
+          npm install --no-save @capacitor/assets@3 sharp
+          node <<'NODE'
+          const fs = require('node:fs/promises');
+          (async () => {
+            const response = await fetch('https://novastore-shop.vercel.app/api/store-settings', { cache: 'no-store' });
+            if (!response.ok) throw new Error('تعذر قراءة إعدادات أيقونة NOVA');
+            const payload = await response.json();
+            const source = payload?.settings?.iconUrl || payload?.settings?.logoUrl;
+            if (!source) throw new Error('لم يتم العثور على أيقونة أو شعار محفوظ في إعدادات المتجر');
+            const imageResponse = await fetch(source);
+            if (!imageResponse.ok) throw new Error('تعذر تحميل صورة الأيقونة المحفوظة');
+            const bytes = Buffer.from(await imageResponse.arrayBuffer());
+            if (bytes.length < 1000) throw new Error('ملف الأيقونة المستلم غير مكتمل');
+            await fs.writeFile('/tmp/nova-store-icon-source', bytes);
+            const sharp = require('sharp');
+            await sharp('/tmp/nova-store-icon-source')
+              .resize(1024, 1024, { fit: 'contain', background: '#080610' })
+              .png()
+              .toFile('assets/icon.png');
+            console.log('تم تجهيز أيقونة NOVA من إعدادات المتجر.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
 
-      - name: Save APK as workflow artifact
+      - name: Generate native Android launcher icons
+        run: npx @capacitor/assets generate --android --assetPath assets --iconBackgroundColor '#080610' --splashBackgroundColor '#080610'
+
+      - name: Build signed debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon clean assembleDebug
+
+      - name: Validate APK signature, alignment, and Android package metadata
+        run: |
+          set -e
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          test -s "$APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          "$BUILD_TOOLS/zipalign" -c -v 4 "$APK"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | tee /tmp/nova-apk-badging.txt
+          grep -q "package: name='com.novastore.app'" /tmp/nova-apk-badging.txt
+          grep -q "sdkVersion:" /tmp/nova-apk-badging.txt
+          cp "$APK" "$RUNNER_TEMP/NOVA-Android.apk"
+          sha256sum "$RUNNER_TEMP/NOVA-Android.apk" > "$RUNNER_TEMP/NOVA-Android.apk.sha256"
+
+      - name: Save validated APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: nova-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            ${{ runner.temp }}/NOVA-Android.apk
+            ${{ runner.temp }}/NOVA-Android.apk.sha256
           if-no-files-found: error
 
-      - name: Publish APK download
+      - name: Publish validated APK download
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
           name: NOVA Android APK
-          body: "آخر نسخة Android قابلة للتثبيت من متجر NOVA."
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: "نسخة Android من NOVA. تم التحقق من توقيع APK ومحاذاته وبيانات الحزمة قبل النشر."
+          files: |
+            ${{ runner.temp }}/NOVA-Android.apk
+            ${{ runner.temp }}/NOVA-Android.apk.sha256
           make_latest: true
+          overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
