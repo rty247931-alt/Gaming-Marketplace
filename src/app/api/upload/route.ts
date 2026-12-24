@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { handleUpload } from "@vercel/blob/client";
-import { requireStaff } from "@/lib/auth";
+import { requireStaff, currentUser } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
@@ -40,25 +40,24 @@ export async function POST(request: Request) {
       body,
       request,
       onBeforeGenerateToken: async (_pathname, clientPayload) => {
-        const staff = await requireStaff();
-        if (!staff) {
-          throw new Error("يجب تسجيل الدخول بحساب من فريق المتجر");
-        }
-
-        let kind = "image";
+        let payload: any;
         try {
-          const payload = JSON.parse(clientPayload || "{}");
-          kind = payload.kind || "image";
+          payload = JSON.parse(clientPayload || "{}");
         } catch {
           throw new Error("نوع الملف المرفوع غير صالح");
         }
-
+        const kind = payload.kind || "image";
+        const user = kind === "payment-proof" ? await currentUser() : await requireStaff();
+        if (!user || (kind === "payment-proof" ? user.role !== "CUSTOMER" : !["ADMIN", "STAFF"].includes(user.role))) {
+          throw new Error(kind === "payment-proof" ? "سجل الدخول بحساب العميل لرفع إثبات التحويل" : "يجب تسجيل الدخول بحساب من فريق المتجر");
+        }
+        if (kind !== "payment-proof" && kind !== "image" && kind !== "video") throw new Error("نوع الملف المرفوع غير مسموح");
         const isVideo = kind === "video";
         return {
           allowedContentTypes: isVideo ? VIDEO_TYPES : IMAGE_TYPES,
-          maximumSizeInBytes: isVideo ? 100 * 1024 * 1024 : 10 * 1024 * 1024,
+          maximumSizeInBytes: isVideo ? 100 * 1024 * 1024 : kind === "payment-proof" ? 8 * 1024 * 1024 : 10 * 1024 * 1024,
           addRandomSuffix: true,
-          tokenPayload: JSON.stringify({ userId: staff.id }),
+          tokenPayload: JSON.stringify({ userId: user.id, kind }),
         };
       },
       onUploadCompleted: async () => {},
