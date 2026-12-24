@@ -240,3 +240,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-edge{right:8px}
 @media(max-width:950px){.store{padding-inline:24px}.section-title{align-items:flex-start}}
 @media(max-width:680px){.store{padding-inline:16px}.section-title{gap:14px}.section-title>.button-secondary{white-space:nowrap;padding:10px 12px;font-size:10px}.empty-section-card{min-height:165px;padding:22px 14px}.products-section{padding-block:48px}.hero-edge{display:none}}
+
+/* Arabic typography correction */
+.section-title h2,.section-title h2 em{letter-spacing:0!important;word-spacing:normal;white-space:normal;overflow:visible;display:inline}
+.section-title h2{font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.5}
+.section-title p{font-family:'Cairo',Tahoma,Arial,sans-serif;letter-spacing:0}
