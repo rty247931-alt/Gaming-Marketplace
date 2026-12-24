@@ -57,3 +57,8 @@
 .nova-card-pricing .nova-old-price{font-size:13px;font-weight:600;color:#92869d;text-decoration:line-through;text-decoration-thickness:1.5px}
 .nova-card-pricing .nova-final-caption{font-size:10px;font-weight:700;color:#9be8ca}
 .nova-card-pricing>a{font-weight:800;white-space:nowrap}
+
+
+/* Premium product-card descriptions */
+.nova-product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.8em;margin:7px 0 3px!important;color:#bcb0c9!important;font-size:11px!important;line-height:1.75!important;text-align:right}.nova-card-body h3{line-height:1.55;min-height:1.55em}.nova-card-body{display:flex;flex-direction:column}.nova-card-pricing{margin-top:auto!important}
+@media(max-width:600px){.nova-product-description{-webkit-line-clamp:2;min-height:3.5em;font-size:11px!important}}
