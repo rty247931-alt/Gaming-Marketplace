@@ -1,1 +1,3 @@
-import{NextResponse}from"next/server";import{prisma}from"@/lib/prisma";export async function GET(){const products=await prisma.product.findMany({where:{isActive:true},include:{images:true,category:true},orderBy:{createdAt:"desc"}});return NextResponse.json({products});}
+import {NextRequest,NextResponse} from "next/server";
+import {prisma} from "@/lib/prisma";
+export async function GET(req:NextRequest){const section=req.nextUrl.searchParams.get("section"),gameId=req.nextUrl.searchParams.get("gameId");const products=await prisma.product.findMany({where:{isActive:true,...(section?{sectionType:section}:{}),...(gameId?{gameId}:{})},include:{images:{orderBy:{sortOrder:"asc"}},category:true,game:true},orderBy:{createdAt:"desc"}});return NextResponse.json({products});}
