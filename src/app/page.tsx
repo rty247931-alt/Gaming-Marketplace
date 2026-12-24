@@ -29,12 +29,12 @@ export default function HomePage() {
   const [cart, setCart] = useState<string[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [selected, setSelected] = useState<Product | null>(null);
-  const [team, setTeam] = useState<{id:string;name:string;title:string;avatarUrl?:string;role:string}[]>([]);
+  const [team, setTeam] = useState<{id:string;name:string;title:string;avatarUrl?:string;role:string}[]>([]);\n  const [catalog, setCatalog] = useState<Product[]>(products);\n  const [banners, setBanners] = useState<any[]>([]);
   const [contests, setContests] = useState<any[]>([]);
-  useEffect(() => { fetch("/api/staff").then(r=>r.json()).then(d=>setTeam(d.staff||[])).catch(()=>{}); fetch("/api/contests").then(r=>r.json()).then(d=>setContests(d.contests||[])).catch(()=>{}); }, []);
+  useEffect(() => { fetch("/api/staff").then(r=>r.json()).then(d=>setTeam(d.staff||[])).catch(()=>{}); fetch("/api/contests").then(r=>r.json()).then(d=>setContests(d.contests||[])).catch(()=>{}); fetch("/api/banners").then(r=>r.json()).then(d=>setBanners(d.banners||[])).catch(()=>{}); fetch("/api/products").then(r=>r.json()).then(d=>{if(d.products?.length)setCatalog(d.products.map((p:any)=>({id:p.id,game:"منتجات المتجر",title:p.name,amount:p.price+" جنيه",note:p.description||"منتج من NovaStore",art:"pubg",label:p.discountPercent>0?"خصم "+p.discountPercent+"%":"جديد"})))}).catch(()=>{}); }, []);
 
   const shown = useMemo(
-    () => products.filter((p) => (filter === "الكل" || p.game === filter) && (p.game + p.title + p.amount).includes(search.trim())),
+    () => catalog.filter((p) => (filter === "الكل" || p.game === filter) && (p.game + p.title + p.amount).includes(search.trim())),
     [filter, search]
   );
   const cartProducts = cart.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => Boolean(p));
@@ -71,7 +71,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="hero">
+      {banners.length>0 && <section className="promo-ticker" aria-label="العروض الترويجية"><div className="promo-ticker-track">{[...banners,...banners].map((b:any,i)=><a key={b.id+"-"+i} href={b.linkUrl||"#products"}><span>✦</span><b>{b.title}</b>{b.subtitle&&<small>{b.subtitle}</small>}</a>)}</div></section>}\n\n      <section className="hero">
         <div className="hero-copy">
           <span className="section-kicker"><i /> أهلاً بك في عالم نوفا</span>
           <div className="hero-brand-lockup"><span className="brand-crown">♛</span><div className="brand-name">NOVA<span>STORE</span></div><small>GAMING &amp; DIGITAL STORE</small></div>
