@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 
 export default async function AdminPage() {
   const user = await currentUser();
-  if (user && (!user.isActive || (user.role !== "ADMIN" && user.role !== "STAFF"))) {
+  if (!user || !user.isActive || (user.role !== "ADMIN" && user.role !== "STAFF")) {
     notFound();
   }
   return <AdminClient />;
