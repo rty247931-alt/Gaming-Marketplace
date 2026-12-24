@@ -208,3 +208,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .product-art .art-label{border-color:#b75aff;color:#fff}
 .site-footer{background:linear-gradient(90deg,#080611,#0e0918,#080611)}
 @media(max-width:680px){.hero-brand-lockup{margin-top:12px}.brand-name{font-size:53px}.brand-crown{font-size:35px}.hero h1{font-size:35px}}
+
+/* Moving promotional strip */
+.promo-ticker{overflow:hidden;position:relative;margin:12px 0 0;border:1px solid #6f2aa2;border-radius:9px;background:linear-gradient(90deg,#160b24,#251039,#160b24);box-shadow:0 0 24px #a22cff25}
+.promo-ticker-track{display:flex;width:max-content;animation:nova-marquee 26s linear infinite}
+.promo-ticker-track a{display:flex;align-items:center;gap:12px;padding:13px 28px;color:#fff;text-decoration:none;white-space:nowrap;border-left:1px solid #6f2aa255}
+.promo-ticker-track a span{color:#ffd44b;font-size:18px}.promo-ticker-track a b{font-size:12px}.promo-ticker-track a small{font-size:10px;color:#c8a6e4}
+.promo-ticker:hover .promo-ticker-track{animation-play-state:paused}
+@keyframes nova-marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(max-width:680px){.promo-ticker-track a{padding:11px 18px}.promo-ticker-track a b{font-size:11px}}
