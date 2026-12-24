@@ -13,13 +13,13 @@ export default function AndroidInstallPage() {
         <div className="nova-install-brand">N</div>
         <span className="nova-install-eyebrow">NOVA FOR ANDROID</span>
         <h1>تطبيق NOVA للأندرويد</h1>
-        <p>نسخة Android ستُحمّل كملف APK. بعد اكتمال تجهيز النسخة، استخدم زر التحميل بالأسفل.</p>
+        <p>حمّل ملف APK من قناة NOVA الرسمية وثبّت التطبيق على هاتفك.</p>
         <div className="nova-install-download-state">
-          <strong>نسخة APK</strong>
-          <span>سيظهر رابط التحميل هنا بعد اكتمال بناء التطبيق واختباره.</span>
+          <strong>نسخة Android APK</strong>
+          <span>ملف التثبيت الرسمي لأحدث نسخة منشورة من NOVA.</span>
         </div>
-        <a className="nova-install-download disabled" aria-disabled="true">سيتم تفعيل التحميل بعد تجهيز الملف</a>
-        <small className="nova-install-footnote">لا تحمّل ملفات APK من مصادر غير موثوقة. سنوفر النسخة من قناة NOVA الرسمية.</small>
+        <a className="nova-install-download" href="https://github.com/rty247931-alt/Gaming-Marketplace/releases/download/android-latest/app-debug.apk">تحميل تطبيق NOVA APK</a>
+        <small className="nova-install-footnote">قد يعرض Android تنبيهًا لأن التطبيق تم تنزيله من خارج Google Play. تابع فقط إذا كان الملف من إصدار NOVA الرسمي.</small>
       </section>
     </main>
   );
