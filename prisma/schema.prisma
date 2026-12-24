@@ -40,6 +40,9 @@ model User {
   updatedAt    DateTime @updatedAt
   orders       Order[]
   reviews      Review[]
+  staffPermissions StaffPermission?
+  contestEntries ContestEntry[]
+  conversationLinks ConversationParticipant[]
 }
 
 model Game {
@@ -87,6 +90,10 @@ model Product {
   price       Decimal     @db.Decimal(10, 2)
   stock       Int         @default(0)
   imageUrl    String?
+  videoUrl    String?
+  discountPercent Int @default(0)
+  features    String[] @default([])
+  images      ProductImage[]
   isActive    Boolean     @default(true)
   createdAt   DateTime    @default(now())
   orderItems  OrderItem[]
@@ -137,4 +144,115 @@ model Review {
   comment   String?
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
+}
+
+
+enum ConversationStatus {
+  OPEN
+  CLOSED
+}
+
+enum ContestEntryStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model StaffPermission {
+  id        String  @id @default(cuid())
+  userId    String  @unique
+  canAddProducts Boolean @default(false)
+  canEditProducts Boolean @default(false)
+  canManageContests Boolean @default(false)
+  canManageBanners Boolean @default(false)
+  canReplyChats Boolean @default(true)
+  canManageOrders Boolean @default(false)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PromoBanner {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String?
+  imageUrl    String?
+  videoUrl    String?
+  linkUrl     String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Contest {
+  id              String   @id @default(cuid())
+  title           String
+  description     String
+  imageUrl        String?
+  videoUrl        String?
+  prizeDescription String
+  rules           String
+  startsAt        DateTime?
+  endsAt          DateTime?
+  isActive        Boolean  @default(true)
+  createdById     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  entries         ContestEntry[]
+  @@index([isActive, endsAt])
+}
+
+model ContestEntry {
+  id        String @id @default(cuid())
+  contestId String
+  userId    String
+  answers   Json?
+  status    ContestEntryStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  contest   Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([contestId, userId])
+}
+
+model Conversation {
+  id        String @id @default(cuid())
+  subject   String?
+  status    ConversationStatus @default(OPEN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  participants ConversationParticipant[]
+  messages Message[]
+  @@index([updatedAt])
+}
+
+model ConversationParticipant {
+  id             String @id @default(cuid())
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+  conversation  Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String @id @default(cuid())
+  conversationId String
+  senderId       String
+  body           String
+  attachmentUrl  String?
+  createdAt      DateTime @default(now())
+  conversation  Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  @@index([conversationId, createdAt])
 }
