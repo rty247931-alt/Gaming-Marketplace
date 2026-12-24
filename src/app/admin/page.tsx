@@ -5,7 +5,8 @@ type User={id:string;name:string;username:string;role:string;title?:string;avata
 const tabs=[["overview","نظرة عامة"],["products","المنتجات"],["banners","الإعلانات"],["contests","المسابقات"],["staff","فريق العمل"],["branding","هوية المتجر"],["profile","ملفي"]];
 export default function AdminPage(){
  const [user,setUser]=useState<User|null>(null),[tab,setTab]=useState("overview"),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const [login,setLogin]=useState("");const [password,setPassword]=useState("");\n const [branding,setBranding]=useState({storeName:"NovaStore",logoUrl:"",heroImageUrl:"",iconUrl:""});
+ const [login,setLogin]=useState("");const [password,setPassword]=useState("");
+ const [branding,setBranding]=useState({storeName:"NovaStore",logoUrl:"",heroImageUrl:"",iconUrl:""});
  const [name,setName]=useState("");const [username,setUsername]=useState("");const [newPassword,setNewPassword]=useState("");const [role,setRole]=useState("STAFF");const [title,setTitle]=useState("مسؤول خدمة العملاء");const [perms,setPerms]=useState({canAddProducts:false,canEditProducts:false,canManageContests:false,canManageBanners:false,canManageOrders:false,canReplyChats:true});
  const [product,setProduct]=useState({name:"",description:"",price:"",stock:"0",imageUrl:"",videoUrl:"",discountPercent:"0",features:""});const [galleryImages,setGalleryImages]=useState<string[]>([]);
  const [banner,setBanner]=useState({title:"",subtitle:"",imageUrl:"",videoUrl:"",linkUrl:""});
