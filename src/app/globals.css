@@ -41,3 +41,11 @@
 .nova-staff-info p{font-size:11px;color:#a99ab8;line-height:1.8;margin:0 0 16px}
 .nova-staff-chat{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:9px;background:linear-gradient(100deg,#8f25c6,#5722a5);color:white!important;font-size:11px!important;box-shadow:0 7px 20px #9c2de522}
 @media(max-width:600px){.nova-staff-cover{height:82px}.nova-avatar-premium{width:70px;height:70px;right:14px}.nova-staff-info{padding:38px 14px 14px}}
+
+/* Visible discount on storefront product cards */
+.nova-art{position:relative}
+.nova-art .nova-product-badge{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;min-height:30px;border-radius:8px;background:linear-gradient(120deg,#ff3b86,#a523d8);border:1px solid #ffd2ef;color:#fff;font-size:12px;font-weight:900;letter-spacing:0;box-shadow:0 5px 18px #0009,0 0 14px #d52a9a66}
+.nova-card-pricing{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nova-card-pricing>strong{color:#f0b6ff;font-size:15px;font-weight:900}
+.nova-card-pricing>del{color:#98899e;font-size:11px}
+.nova-card-pricing>a{margin-right:auto}
