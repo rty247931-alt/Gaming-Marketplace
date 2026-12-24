@@ -7,6 +7,6 @@ export async function GET(){
 }
 export async function PATCH(req:Request){
  const admin=await requireAdmin(); if(!admin)return NextResponse.json({error:"غير مصرح"},{status:403});
- try { const b=await req.json(); const data={storeName:String(b.storeName||"NovaStore").slice(0,60),logoUrl:b.logoUrl||null,heroImageUrl:b.heroImageUrl||null,iconUrl:b.iconUrl||null,heroLogoUrl:b.heroLogoUrl||null}; const settings=await prisma.storeSettings.upsert({where:{id:"main"},create:{id:"main",...data},update:data}); return NextResponse.json({settings}); }
+ try { const b=await req.json(); const data={storeName:String(b.storeName||"NovaStore").slice(0,60),logoUrl:b.logoUrl||null,heroImageUrl:b.heroImageUrl||null,iconUrl:b.iconUrl||null,heroLogoUrl:b.heroLogoUrl||null,accountsSectionImageUrl:b.accountsSectionImageUrl||null,topUpsSectionImageUrl:b.topUpsSectionImageUrl||null,accessoriesSectionImageUrl:b.accessoriesSectionImageUrl||null}; const settings=await prisma.storeSettings.upsert({where:{id:"main"},create:{id:"main",...data},update:data}); return NextResponse.json({settings}); }
  catch { return NextResponse.json({error:"تعذر حفظ هوية المتجر"},{status:400}); }
 }
