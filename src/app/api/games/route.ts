@@ -11,12 +11,15 @@ export async function GET(request: NextRequest) {
       where: {
         isActive: true,
         ...(search ? { name: { contains: search, mode: "insensitive" } } : {}),
+        ...(request.nextUrl.searchParams.get("section") ? { sections: { has: request.nextUrl.searchParams.get("section")! } } : {}),
       },
       select: {
         id: true,
         name: true,
         slug: true,
         description: true,
+        imageUrl: true,
+        sections: true,
         packages: {
           where: { isActive: true },
           select: { id: true, name: true, amount: true, price: true },
