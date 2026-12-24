@@ -29,13 +29,15 @@ export default function HomePage() {
   const [cart, setCart] = useState<string[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [selected, setSelected] = useState<Product | null>(null);
-  const [team, setTeam] = useState<{id:string;name:string;title:string;avatarUrl?:string;role:string}[]>([]);\n  const [catalog, setCatalog] = useState<Product[]>(products);\n  const [banners, setBanners] = useState<any[]>([]);
+  const [team, setTeam] = useState<{id:string;name:string;title:string;avatarUrl?:string;role:string}[]>([]);
+  const [catalog, setCatalog] = useState<Product[]>(products);
+  const [banners, setBanners] = useState<any[]>([]);
   const [contests, setContests] = useState<any[]>([]);
   useEffect(() => { fetch("/api/staff").then(r=>r.json()).then(d=>setTeam(d.staff||[])).catch(()=>{}); fetch("/api/contests").then(r=>r.json()).then(d=>setContests(d.contests||[])).catch(()=>{}); fetch("/api/banners").then(r=>r.json()).then(d=>setBanners(d.banners||[])).catch(()=>{}); fetch("/api/products").then(r=>r.json()).then(d=>{if(d.products?.length)setCatalog(d.products.map((p:any)=>({id:p.id,game:"منتجات المتجر",title:p.name,amount:p.price+" جنيه",note:p.description||"منتج من NovaStore",art:"pubg",label:p.discountPercent>0?"خصم "+p.discountPercent+"%":"جديد"})))}).catch(()=>{}); }, []);
 
   const shown = useMemo(
     () => catalog.filter((p) => (filter === "الكل" || p.game === filter) && (p.game + p.title + p.amount).includes(search.trim())),
-    [filter, search]
+    [catalog, filter, search]
   );
   const cartProducts = cart.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => Boolean(p));
 
