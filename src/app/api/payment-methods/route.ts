@@ -4,7 +4,7 @@ import {requireAdmin,currentUser} from "@/lib/auth";
 
 export async function GET(){
   try {
-    const user=await currentUser(); const methods=await prisma.paymentMethod.findMany({where:user?.role==="ADMIN"?{}:{isEnabled:true},orderBy:[{sortOrder:"asc"},{createdAt:"asc"}]});
+    const user=await currentUser(); if(user?.role==="ADMIN")await prisma.paymentMethod.upsert({where:{id:"fawry-default"},create:{id:"fawry-default",name:"فوري",type:"FAWRY",isEnabled:false,instructions:"سيتم تفعيل فوري بعد إتمام إعداد الخدمة."},update:{}}); const methods=await prisma.paymentMethod.findMany({where:user?.role==="ADMIN"?{}:{isEnabled:true},orderBy:[{sortOrder:"asc"},{createdAt:"asc"}]});
     return NextResponse.json({methods});
   } catch { return NextResponse.json({methods:[]}); }
 }
