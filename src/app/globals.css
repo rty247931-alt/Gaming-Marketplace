@@ -20,3 +20,24 @@
 .nova-detail-qty button{width:35px;height:35px;border-radius:8px;border:1px solid #69418a;background:#21132e;color:white}
 .nova-detail-info>.nova-primary{width:100%;border:0;cursor:pointer}
 @media(max-width:700px){.nova-detail{grid-template-columns:1fr;gap:14px}.nova-detail-media,.nova-detail-info{padding:13px}.nova-detail-placeholder{height:220px}}
+
+/* Product cover selection and premium staff identity */
+.nova-art.has-cover{display:flex;align-items:flex-start;justify-content:flex-start;padding:13px;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;text-decoration:none;min-height:190px}
+.nova-art.has-cover span{background:#10091dcc;border:1px solid #d77aff88;box-shadow:0 5px 20px #0008}
+.admin-image-picker{grid-column:1/-1;display:grid;gap:10px;padding:13px;border:1px solid #593775;border-radius:12px;background:#0c0814}
+.admin-image-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.admin-image-option{display:grid;gap:7px;padding:7px;border:1px solid #48305c;border-radius:10px;background:#171020;color:#cbb5da;cursor:pointer;text-align:center}
+.admin-image-option img{width:100%;height:90px;object-fit:cover;border-radius:7px}
+.admin-image-option small{font:700 10px Cairo,Arial}
+.admin-image-option.chosen{border:2px solid #d34bff;background:#2b1640;color:#f1caff;box-shadow:0 0 16px #bd35f455}
+.nova-staff-premium{padding:0;text-align:right;background:linear-gradient(155deg,#1b102a,#0d0a16);border-color:#4d2d68;box-shadow:0 14px 35px #0005}
+.nova-staff-cover{height:95px;position:relative;display:flex;align-items:flex-start;justify-content:flex-start;padding:12px;background:radial-gradient(ellipse at 80% 10%,#b53bdf77,transparent 55%),linear-gradient(110deg,#28113d,#111022)}
+.nova-staff-cover>span{font-size:10px;font-weight:900;letter-spacing:.2px;padding:6px 10px;border-radius:20px;background:#120b20aa;border:1px solid #b76bdb88;color:#f0caff}
+.nova-avatar-premium{position:absolute;right:18px;bottom:-32px;width:78px;height:78px;border-radius:24px;border:3px solid #d58aff;box-shadow:0 7px 25px #0009,0 0 18px #b83ae655;background:linear-gradient(145deg,#d946ef,#28123f);font-size:28px}
+.nova-avatar-premium img{width:100%;height:100%;object-fit:cover}
+.nova-staff-info{padding:42px 18px 18px}
+.nova-staff-role{display:inline-flex;padding:5px 10px;border-radius:20px;background:#321743;border:1px solid #74428e;color:#e7b8ff;font-size:10px;font-weight:900}
+.nova-staff-info h3{font-size:19px;margin:10px 0 4px}
+.nova-staff-info p{font-size:11px;color:#a99ab8;line-height:1.8;margin:0 0 16px}
+.nova-staff-chat{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:9px;background:linear-gradient(100deg,#8f25c6,#5722a5);color:white!important;font-size:11px!important;box-shadow:0 7px 20px #9c2de522}
+@media(max-width:600px){.nova-staff-cover{height:82px}.nova-avatar-premium{width:70px;height:70px;right:14px}.nova-staff-info{padding:38px 14px 14px}}
