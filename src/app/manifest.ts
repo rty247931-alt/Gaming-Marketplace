@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "ar",
     dir: "rtl",
     icons: [
-      { src: "/icon", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      { src: "/icon", sizes: "512x512", type: "image/png" }
     ]
   };
 }
