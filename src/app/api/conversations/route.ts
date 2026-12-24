@@ -4,7 +4,7 @@ import {currentUser} from "@/lib/auth";
 export async function GET(){
  const u=await currentUser(); if(!u)return NextResponse.json({error:"سجل الدخول أولاً"},{status:401});
  const isStaff=u.role==="ADMIN"||u.role==="STAFF";const links=await prisma.conversationParticipant.findMany({where:isStaff?{conversation:{participants:{some:{user:{role:"CUSTOMER"}}}}}:{userId:u.id},include:{conversation:{include:{participants:{include:{user:{select:{id:true,name:true,username:true,title:true,avatarUrl:true,role:true}}}},messages:{orderBy:{createdAt:"desc"},take:1}}}},orderBy:{conversation:{updatedAt:"desc"}}});
- return NextResponse.json({conversations:links.map(x=>x.conversation)});
+ const unique=[...new Map(links.map(x=>[x.conversation.id,x.conversation])).values()];return NextResponse.json({conversations:unique});
 }
 export async function POST(req:Request){
  const u=await currentUser(); if(!u)return NextResponse.json({error:"سجّل الدخول بحساب العميل أولاً لبدء المحادثة."},{status:401});
