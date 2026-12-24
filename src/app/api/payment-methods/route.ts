@@ -1,10 +1,10 @@
 import {NextResponse} from "next/server";
 import {prisma} from "@/lib/prisma";
-import {requireAdmin} from "@/lib/auth";
+import {requireAdmin,currentUser} from "@/lib/auth";
 
 export async function GET(){
   try {
-    const methods=await prisma.paymentMethod.findMany({where:{isEnabled:true},orderBy:[{sortOrder:"asc"},{createdAt:"asc"}],select:{id:true,name:true,type:true,accountName:true,accountNumber:true,instructions:true}});
+    const user=await currentUser(); const methods=await prisma.paymentMethod.findMany({where:user?.role==="ADMIN"?{}:{isEnabled:true},orderBy:[{sortOrder:"asc"},{createdAt:"asc"}]});
     return NextResponse.json({methods});
   } catch { return NextResponse.json({methods:[]}); }
 }
