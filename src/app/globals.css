@@ -49,3 +49,11 @@
 .nova-card-pricing>strong{color:#f0b6ff;font-size:15px;font-weight:900}
 .nova-card-pricing>del{color:#98899e;font-size:11px}
 .nova-card-pricing>a{margin-right:auto}
+
+.nova-card-pricing{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff12}
+.nova-price-stack{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nova-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nova-card-pricing .nova-final-price{font-size:23px;font-weight:950;letter-spacing:-.5px;color:#72f0bd;text-shadow:0 0 18px #35d99a35}
+.nova-card-pricing .nova-old-price{font-size:13px;font-weight:600;color:#92869d;text-decoration:line-through;text-decoration-thickness:1.5px}
+.nova-card-pricing .nova-final-caption{font-size:10px;font-weight:700;color:#9be8ca}
+.nova-card-pricing>a{font-weight:800;white-space:nowrap}
